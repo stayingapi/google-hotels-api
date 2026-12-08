@@ -8,7 +8,7 @@ SerpApi and SearchApi hand you a raw Google Hotels results page to parse. Stayin
 
 This repository is a resource hub for the modern **Google Hotels API**: REST endpoints, working code samples in six languages, and recipes you can copy in under five minutes. It is not a maintained SDK (the official typed client is [`@stayingapi/sdk`](https://stayingapi.com/docs/sdk)) — it is a curated set of examples and references that match the machine contract at [openapi.json](https://api.stayingapi.com/openapi.json). Every response is the same unified schema across Airbnb, Booking.com, Vrbo and Google Hotels, so one integration covers them all.
 
-`99.9% uptime SLA` · `Failed calls cost 0 credits` · `Native MCP for AI agents` · `One unified schema`
+`Public status page` · `Failed calls cost 0 credits` · `Native MCP for AI agents` · `One unified schema`
 
 ---
 
@@ -51,8 +51,8 @@ Full machine contract: [openapi.json](https://api.stayingapi.com/openapi.json). 
 
 - **Rate-shopping & meta-search apps** — Show travelers the cheapest bookable rate for a property across every OTA, with a clear lowest-vs-median signal — the engine of a meta-search experience in one call.
 - **Price-drop monitoring & alerts** — Track a property and date range; fire a Slack, email, or Telegram alert when the min drops below a threshold. Failed or empty polls are free; every successful check is billed, even when the price did not move.
-- **Travel-planning agents** — Give your AI agent a “find the cheapest rate” tool: it calls compare_prices, reads min and median, and books or recommends the lowest offer — across hotels and rentals.
-- **Agency cheapest-rate reports** — The executive-retreat agency that “stopped checking four sites by hand” now runs one price-compare per property and ships a cheapest-rate report with min / median for the whole shortlist.
+- **Travel-planning agents** — Give your AI agent a “find the cheapest rate” tool: it calls compare_prices, reads min and median, and recommends the lowest offer, across hotels and rentals.
+- **Agency cheapest-rate reports** — Instead of checking four sites by hand, run one price-compare per property and send a cheapest-rate report with min / median for the whole shortlist.
 - **Market-rate intelligence** — Aggregate min / median across a market and date range to map where rates sit — feed dashboards and pricing models with live cross-OTA data, not stale estimates.
 - **Dynamic & competitive pricing** — Benchmark your nightly rate against the live cross-OTA median for comparable inventory and the same dates; feed a pricing engine that prices to the market, not a guess.
 
@@ -90,7 +90,7 @@ Give /v1/price-compare a property (by name or Google hotel id) and your dates. W
 
 ### Which OTAs are compared?
 
-Google Hotels is the backbone, and offers typically include the major OTAs it surfaces for a property, for example Google Hotels, Booking.com, and Expedia. Each offer carries its source (ota), total price, currency, and a link to book through Google Hotels, so you can rank or display them directly.
+Google Hotels is the backbone, and offers typically include the major OTAs it surfaces for a property, for example Google Hotels, Booking.com, and Expedia. Each offer carries its source (ota), total price, currency, and a booking link (usually through Google Hotels), so you can rank or display them directly.
 
 ### Can I compare short-term rentals too, not just hotels?
 
