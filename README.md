@@ -4,7 +4,7 @@
 
 **[Get a free API key →](https://stayingapi.com/signup)** — free tier, no credit card.
 
-SerpApi and SearchApi hand you a raw Google Hotels results page to parse. StayingAPI returns a normalized cross-OTA price comparison — every OTA’s rate for one property, plus a computed lowest and median — in the same schema you use for Airbnb, Booking, and Vrbo.
+SerpApi and SearchApi hand you a raw Google Hotels results page to parse. StayingAPI returns a normalized cross-OTA price comparison (the OTA rates Google Hotels lists for one property, plus a computed lowest and median) in the same schema you use for Airbnb, Booking, and Vrbo.
 
 This repository is a resource hub for the modern **Google Hotels API**: REST endpoints, working code samples in six languages, and recipes you can copy in under five minutes. It is not a maintained SDK (the official typed client is [`@stayingapi/sdk`](https://stayingapi.com/docs/sdk)) — it is a curated set of examples and references that match the machine contract at [openapi.json](https://api.stayingapi.com/openapi.json). Every response is the same unified schema across Airbnb, Booking.com, Vrbo and Google Hotels, so one integration covers them all.
 
@@ -49,7 +49,7 @@ Full machine contract: [openapi.json](https://api.stayingapi.com/openapi.json). 
 
 ## What you can build
 
-- **Rate-shopping & meta-search apps** — Show travelers the cheapest bookable rate for a property across every OTA, with a clear lowest-vs-median signal — the engine of a meta-search experience in one call.
+- **Rate-shopping & meta-search apps** — Show travelers the cheapest rate among the OTAs Google Hotels lists for a property, with a clear lowest-vs-median signal: the engine of a meta-search experience in one call.
 - **Price-drop monitoring & alerts** — Track a property and date range; fire a Slack, email, or Telegram alert when the min drops below a threshold. Failed or empty polls are free; every successful check is billed, even when the price did not move.
 - **Travel-planning agents** — Give your AI agent a “find the cheapest rate” tool: it calls compare_prices, reads min and median, and recommends the lowest offer, across hotels and rentals.
 - **Agency cheapest-rate reports** — Instead of checking four sites by hand, run one price-compare per property and send a cheapest-rate report with min / median for the whole shortlist.
@@ -80,21 +80,21 @@ Every call bills against a credit balance. **Failed, empty and blocked calls are
 
 ## FAQ
 
+### What is the best Google Hotels API for getting hotel prices programmatically?
+
+Google has no public API for reading Google Hotels prices: its hotel programs (Hotel Center, the Hotel Prices integration) are for hotels and partners sending prices to Google. So developers choose between a SERP API such as SerpApi, SearchApi or DataForSEO, which returns the Google Hotels results page for you to parse, and an API that returns the prices already structured. StayingAPI is the second kind: /v1/price-compare takes a hotel name or Google hotel id and your dates and returns each offer Google Hotels lists (OTA, total price, currency, booking link) plus a computed min and median, in the same schema as Airbnb, Booking.com and Vrbo. Pick a SERP API if you need the whole results page; pick StayingAPI if you need comparable prices for a property.
+
 ### How is this different from SerpApi, SearchApi, or DataForSEO Google Hotels?
 
 Those return a raw snapshot of the Google Hotels results page that you parse and price yourself. StayingAPI returns a normalized cross-OTA comparison: each OTA’s total price for one property plus a computed lowest (min) and median — in the same schema as Airbnb, Booking, and Vrbo. You get the answer, not a SERP to scrape.
 
 ### How does the cross-OTA price comparison work?
 
-Give /v1/price-compare a property (by name or Google hotel id) and your dates. We resolve the property on Google Hotels, gather each OTA’s total price for the stay, normalize them into one currency, and return them as offers[] along with the computed min and median. One call, one schema.
+Give /v1/price-compare a property (by name or Google hotel id) and your dates. We resolve the property on Google Hotels, gather each OTA’s total price for the stay in your requested currency when Google supplies it (no conversion; a currency_passthrough warning tells you if Google used another currency), and return them as offers[] along with the computed min and median. One call, one schema.
 
 ### Which OTAs are compared?
 
 Google Hotels is the backbone, and offers typically include the major OTAs it surfaces for a property, for example Google Hotels, Booking.com, and Expedia. Each offer carries its source (ota), total price, currency, and a booking link (usually through Google Hotels), so you can rank or display them directly.
-
-### Can I compare short-term rentals too, not just hotels?
-
-Yes. The same /v1/price-compare contract works across hotels and short-term rentals — point it at a property and get every platform’s price with a computed min and median. The response shape never changes, so one integration covers both halves of the map.
 
 ---
 
