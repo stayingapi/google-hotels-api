@@ -2,6 +2,8 @@
 
 # Google Hotels API — search, availability & price data in one schema (2026)
 
+StayingAPI is a hotel and vacation rental data API for apps and AI agents.
+
 **[Get a free API key →](https://stayingapi.com/signup)** — free tier, no credit card.
 
 SerpApi and SearchApi hand you a raw Google Hotels results page to parse. StayingAPI returns a normalized cross-OTA price comparison (the OTA rates Google Hotels lists for one property, plus a computed lowest and median) in the same schema you use for Airbnb, Booking, and Vrbo.
