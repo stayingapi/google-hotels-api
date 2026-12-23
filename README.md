@@ -39,9 +39,9 @@ The Google Hotel data surface maps to these REST endpoints — each one HTTPS ca
 - **Price** — `GET /v1/price` — A real price quote for one listing, for your dates and occupancy.
 - **Price compare** — `GET /v1/price-compare` — Cross-OTA price comparison for one property — the flagship endpoint.
 - **Availability** — `GET /v1/availability` — Day-by-day availability for a known listing over a date window.
-- **Listing** — `GET /v1/listing/{platform}/{id}` — Full listing detail — amenities, photos, host, and optional live price.
-- **Reviews** — `GET /v1/reviews` — Normalized reviews for one listing.
 - **Account** — `GET /v1/account` — Check your plan, credit balance and rate limit — programmatically.
+
+For Google Hotels, availability gives open dates only (no minimum nights or check-in rules), and listing detail and reviews are not available: use Airbnb, Booking.com or Vrbo for those.
 
 Full machine contract: [openapi.json](https://api.stayingapi.com/openapi.json). Per-endpoint references: [`endpoints/`](endpoints/).
 
