@@ -8,7 +8,7 @@ StayingAPI is a hotel and vacation rental data API for apps and AI agents.
 
 SerpApi and SearchApi hand you a raw Google Hotels results page to parse. StayingAPI returns a normalized cross-OTA price comparison (the OTA rates Google Hotels lists for one property, plus a computed lowest and median) in the same schema you use for Airbnb, Booking, and Vrbo.
 
-This repository is a resource hub for the modern **Google Hotels API**: REST endpoints, working code samples in six languages, and recipes you can copy in under five minutes. It is not a maintained SDK (the official typed client is [`@stayingapi/sdk`](https://stayingapi.com/docs/sdk)) — it is a curated set of examples and references that match the machine contract at [openapi.json](https://api.stayingapi.com/openapi.json). Every response is the same unified schema across Airbnb, Booking.com, Vrbo and Google Hotels, so one integration covers them all.
+This repository is a resource hub for the modern **Google Hotels API**: REST endpoints, working code samples in six languages, and recipes you can copy in under five minutes. It is not a maintained SDK (the official typed client is [`@stayingapi/sdk`](https://stayingapi.com/docs/sdk)) — it is a curated set of examples and references that match the machine contract at [openapi.json](https://api.stayingapi.com/openapi.json). Every response is the same unified schema across Airbnb, Booking.com, Vrbo, Google Hotels and Expedia, so one integration covers them all. A search only includes Expedia when platforms names it.
 
 `Public status page` · `Failed calls cost 0 credits` · `Native MCP for AI agents` · `One unified schema`
 
@@ -102,7 +102,7 @@ Google Hotels is the backbone, and offers typically include the major OTAs it su
 
 ## Related repositories
 
-Part of the StayingAPI open resource set — one unified accommodation-data API across Airbnb, Booking.com, Vrbo and Google Hotels, with a REST API, a native MCP server, and importable workflows.
+Part of the StayingAPI open resource set: one accommodation-data API across Airbnb, Booking.com, Vrbo, Google Hotels and Expedia (a search only includes Expedia when platforms names it), with a REST API, a native MCP server and importable workflows.
 
 - [airbnb-api](https://github.com/stayingapi/airbnb-api)
 - [booking-com-api](https://github.com/stayingapi/booking-com-api)
@@ -123,6 +123,6 @@ Part of the StayingAPI open resource set — one unified accommodation-data API 
 
 **Get your free key — no card → <https://stayingapi.com/signup>** · [Docs](https://stayingapi.com/docs) · [Pricing](https://stayingapi.com/pricing) · [Status](https://status.stayingapi.com)
 
-Built with [StayingAPI](https://stayingapi.com) — trusted, ToS-clean, real-time accommodation data across Airbnb, Booking.com, Vrbo and Google Hotels, normalized to one schema. REST + a native MCP server.
+Built with [StayingAPI](https://stayingapi.com): live accommodation data across Airbnb, Booking.com, Vrbo, Google Hotels and Expedia, normalized to one schema. REST + a native MCP server.
 
 > StayingAPI is an independent service and is not affiliated with or endorsed by Google Hotel. Platform names are trademarks of their respective owners.
